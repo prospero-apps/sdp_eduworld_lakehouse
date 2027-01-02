@@ -42,9 +42,9 @@ targets:
 
   prod:
     workspace:
-      host: https://<PLACEHOLDER>.cloud.databricks.com/
+      host: https://dbc-35f4411d-662b.cloud.databricks.com/
     variables:
       eduworld_catalog: prod
-      eduworld_warehouse_id: 123
+      eduworld_warehouse_id: ba435a16bde1912e
 
 

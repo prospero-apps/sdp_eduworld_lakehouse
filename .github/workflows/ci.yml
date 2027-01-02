@@ -2,8 +2,8 @@ name: CI
  
 # Push to main, and workflow_dispatch for manual/demo runs.
 on:
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
   workflow_dispatch:
  
 jobs:  
