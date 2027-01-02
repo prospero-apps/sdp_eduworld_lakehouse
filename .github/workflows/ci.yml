@@ -78,8 +78,8 @@ jobs:
         run: databricks bundle run stepright_environment_bootstrap --target uat
  
   # ---------------------------------------------------------------------
-  # Real integration suite, against the just-deployed uat. Only
-  # runs once validate-and-deploy-uat succeeds.
+  # Real integration suite, against the just-deployed uat. Runs
+  # once validate-and-deploy-uat succeeds.
   # ---------------------------------------------------------------------
   integration-test:
     needs: validate-and-deploy-uat
