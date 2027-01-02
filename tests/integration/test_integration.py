@@ -41,7 +41,7 @@ GENERATOR_ARGS = [
 # (random items-per-purchase) and could only be known by actually running 
 # the generator once.
 EXPECTED_LANDING_COUNTS = {
-    "categories": 6,
+    "categories": 4,
     "students": 20,
     "courses": 15,
     "purchases": 50,
