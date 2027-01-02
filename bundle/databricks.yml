@@ -1,0 +1,50 @@
+bundle:
+  name: eduworld-lakehouse
+
+include:
+  - resources/ingestion_pipeline.yml
+  - resources/transformation_pipeline.yml
+  - resources/orchestration_job.yml
+  - resources/dq_dashboard.yml
+  - resources/environment_bootstrap_job.yml
+
+
+sync:
+  paths:
+    - ../pipelines
+    - ../jobs
+    - ../setup
+    - ../monitoring
+
+
+variables:
+  eduworld_catalog:
+    description: Unity Catalog catalog this target reads/writes — same
+      pipeline code, different catalog injected per environment.
+    default: dev
+  
+  eduworld_warehouse_id:
+    description: SQL warehouse ID the DQ dashboard queries run against.
+      No sensible default — set per target below.
+    default: ba435a16bde1912e
+
+targets:
+  dev:
+    default: true
+    workspace: 
+      host: https://dbc-35f4411d-662b.cloud.databricks.com/
+
+  uat:
+    workspace:
+      host: https://dbc-35f4411d-662b.cloud.databricks.com/
+    variables:
+      eduworld_catalog: uat
+
+  prod:
+    workspace:
+      host: https://<PLACEHOLDER>.cloud.databricks.com/
+    variables:
+      eduworld_catalog: prod
+      eduworld_warehouse_id: 123
+
+

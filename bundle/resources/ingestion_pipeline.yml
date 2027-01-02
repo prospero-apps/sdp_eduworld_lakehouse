@@ -1,0 +1,20 @@
+resources:
+  pipelines:
+    eduworld_ingestion_pipeline:
+      name: eduworld-ingestion-pipeline
+      serverless: true
+      allow_duplicate_names: true
+      tags:
+        environment: ${bundle.target}
+ 
+      root_path: ${workspace.file_path}/pipelines/ingestion_pipeline
+ 
+      catalog: ${var.eduworld_catalog}
+      schema: eduworld
+ 
+      configuration:
+        eduworld.catalog: ${var.eduworld_catalog}
+ 
+      libraries:
+        - glob:
+            include: ../../pipelines/ingestion_pipeline/transformations/**
